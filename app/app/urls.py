@@ -17,6 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from app.api.router.urls import api_urls
+from app import views 
 
 api_urls = [
     path('api/' + url.pattern._route, url.callback)
@@ -25,5 +26,11 @@ api_urls = [
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', views.login_view, name='login'),
+    path('signup/', views.signup_view, name='signup'),
+    path('dashboard/', views.dashboard_view, name='dashboard'),
+    path('report_spam/', views.report_spam, name='report_spam'),
+    path('logout/', views.logout_view, name='logout'),
+    path("add_interaction/", views.add_interaction, name="add_interaction"),
     *api_urls
 ]
